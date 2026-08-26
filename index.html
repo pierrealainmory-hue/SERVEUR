@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Schéma : Ingénierie & Physique du Serveur IA</title>
+    <title>Livre Blanc & Architecture : Serveur IA Souverain</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Intégration de MathJax pour le rendu des formules mathématiques (via le miroir sécurisé Cloudflare) -->
-    <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
         h1, h2, h3, h4, h5, .font-oswald { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
-        body { font-family: Georgia, serif; color: #1f2937; background-color: #f9fafb; }
+        body { font-family: Georgia, serif; color: #1f2937; background-color: #f3f4f6; }
         .bg-inst-dark { background-color: #405F59; }
         .text-inst-dark { color: #405F59; }
         .border-inst-dark { border-color: #405F59; }
@@ -19,262 +18,222 @@
         .text-inst-light { color: #549e39; }
         .border-inst-light { border-color: #549e39; }
         
-        /* Custom scrollbar pour le panneau de détails */
         .custom-scroll::-webkit-scrollbar { width: 8px; }
         .custom-scroll::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
         .custom-scroll::-webkit-scrollbar-thumb { background: #405F59; border-radius: 4px; }
 
-        /* Animations des circuits d'information et d'énergie */
-        @keyframes flow-data {
-            /* 2 + 18 = 20 (cycle parfait) */
-            to { stroke-dashoffset: -20; }
-        }
-        @keyframes flow-power {
-            /* 4 + 20 = 24 (cycle parfait) */
-            to { stroke-dashoffset: -24; }
-        }
+        @keyframes flow-data { to { stroke-dashoffset: -20; } }
+        @keyframes flow-power { to { stroke-dashoffset: -24; } }
         
-        /* Câbles de base (éteints) */
-        .wire { 
-            stroke: #cbd5e1; 
-            stroke-width: 2; 
-            fill: none; 
-            opacity: 0.5; 
-            vector-effect: non-scaling-stroke;
-        }
-        
-        /* Flux de données (Information/Tokens) */
-        .data-flow {
-            stroke: #06b6d4; /* Cyan */
-            stroke-width: 4;
-            fill: none;
-            stroke-linecap: round;
-            stroke-dasharray: 2 18;
-            animation: flow-data 1s linear infinite;
-            filter: drop-shadow(0 0 4px #06b6d4);
-            vector-effect: non-scaling-stroke;
-        }
-
-        /* Flux d'énergie (Électrons) */
-        .power-flow {
-            stroke: #eab308; /* Jaune */
-            stroke-width: 4;
-            fill: none;
-            stroke-linecap: round;
-            stroke-dasharray: 4 20;
-            animation: flow-power 0.8s linear infinite;
-            filter: drop-shadow(0 0 5px #eab308);
-            vector-effect: non-scaling-stroke;
-        }
+        .wire { stroke: #cbd5e1; stroke-width: 2; fill: none; opacity: 0.5; vector-effect: non-scaling-stroke; }
+        .data-flow { stroke: #06b6d4; stroke-width: 4; fill: none; stroke-linecap: round; stroke-dasharray: 2 18; animation: flow-data 1s linear infinite; filter: drop-shadow(0 0 4px #06b6d4); vector-effect: non-scaling-stroke; }
+        .power-flow { stroke: #eab308; stroke-width: 4; fill: none; stroke-linecap: round; stroke-dasharray: 4 20; animation: flow-power 0.8s linear infinite; filter: drop-shadow(0 0 5px #eab308); vector-effect: non-scaling-stroke; }
     </style>
 </head>
 <body class="p-4 md:p-8 min-h-screen flex flex-col">
 
-    <header class="max-w-7xl mx-auto mb-10 text-center">
-        <h1 class="text-4xl md:text-5xl font-bold text-inst-dark mb-4">Ingénierie Interne : Physique, Chimie & Flux</h1>
-        <p class="text-lg md:text-xl max-w-4xl mx-auto">
-            Explorez la fabrication, la mécanique quantique et visualisez la circulation de l'information (les tokens) et de l'énergie entre les organes du serveur.
+    <!-- EN-TÊTE DU LIVRE BLANC -->
+    <header class="max-w-7xl mx-auto mb-12 text-center">
+        <span class="inline-block px-4 py-1 bg-inst-dark text-white font-oswald text-sm rounded-full mb-4">NOTE DE SYNTHÈSE STRATÉGIQUE</span>
+        <h1 class="text-4xl md:text-5xl font-bold text-inst-dark mb-4">Déploiement d'une IA Souveraine</h1>
+        <p class="text-lg md:text-xl max-w-4xl mx-auto text-gray-600">
+            Comprendre le fonctionnement des Grands Modèles de Langage, dimensionner l'architecture matérielle dédiée, et maîtriser la stratégie de spécialisation professionnelle.
         </p>
     </header>
 
-    <main class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 flex-grow">
-        
-        <!-- Colonne Gauche : Le Schéma Visuel (Le Boîtier + Écran) -->
-        <section class="lg:col-span-5 flex flex-col gap-6">
+    <div class="max-w-7xl mx-auto space-y-12 w-full">
+
+        <!-- PARTIE 1 : THÉORIE -->
+        <section class="bg-white rounded-2xl shadow-lg border border-gray-200 p-8">
+            <h2 class="text-3xl font-oswald text-inst-dark mb-6 border-b-2 border-inst-light pb-2 inline-block">1. Le Moteur : Comment fonctionne une IA ?</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-4">
+                <div>
+                    <h3 class="text-xl font-oswald text-gray-800 mb-3 text-inst-light">La Prédiction de "Tokens"</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        L'IA générative ne lit pas des mots, elle lit des <strong>Tokens</strong> (environ 3/4 d'un mot). Son but unique est mathématique : calculer les probabilités statistiques pour prédire le prochain token d'une séquence.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        La <strong>Fenêtre de Contexte (Context Window)</strong> représente sa mémoire à court terme. Une IA avec 32 000 tokens de contexte peut lire et retenir l'équivalent d'un livre de 100 pages en une seule fois pour analyser vos documents complexes.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-oswald text-gray-800 mb-3 text-inst-light">Le Réseau de Neurones</h3>
+                    <p class="text-gray-700 leading-relaxed mb-4">
+                        Cette prédiction repose sur l'architecture <strong>Transformer</strong>. Un modèle "32B" contient 32 milliards de paramètres (poids neuronaux). Ces paramètres sont de simples nombres décimaux stockés dans d'immenses matrices mathématiques.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed">
+                        "L'intelligence" réside dans le réglage extrêmement précis de ces milliards de nombres obtenu après des mois d'apprentissage (Calcul tensoriel).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PARTIE 2 : L'INTERACTIF (SCHÉMA MATÉRIEL) -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-12 mb-2">
+                <h2 class="text-3xl font-oswald text-inst-dark border-b-2 border-inst-light pb-2 inline-block">2. L'Infrastructure : Le Centre de Calcul</h2>
+            </div>
             
-            <!-- Le Boîtier PC -->
-            <div class="bg-gray-900 rounded-2xl shadow-xl border border-gray-700 p-6 relative flex flex-col justify-center h-[550px] overflow-hidden">
-                <h2 class="text-2xl text-center text-gray-200 mb-4 border-b border-gray-700 pb-2 font-oswald z-20">Unité Centrale (Le Serveur)</h2>
-                
-                <div class="relative w-full h-full max-w-sm mx-auto z-10">
-                    <!-- Arrière-plan stylisé de la carte mère (Sombre pour faire ressortir les LED/Circuits) -->
-                    <div class="absolute inset-0 bg-gray-800 rounded-xl border-2 border-gray-600 shadow-inner"></div>
-
-                    <!-- LÉGENDE DES FLUX VISUELS -->
-                    <div class="absolute bottom-2 left-2 bg-gray-900/80 p-2 rounded border border-gray-700 text-[10px] font-oswald shadow-sm z-30 text-gray-300 backdrop-blur-sm">
-                        <div class="flex items-center mb-1"><span class="w-2 h-2 rounded-full bg-cyan-400 mr-2 shadow-[0_0_5px_#06b6d4]"></span> Information (PCIe/NVMe)</div>
-                        <div class="flex items-center"><span class="w-2 h-2 rounded-full bg-yellow-400 mr-2 shadow-[0_0_5px_#eab308]"></span> Énergie Électrique</div>
-                    </div>
-
-                    <!-- CIRCUITS SVG (Les fils et les animations) avec viewBox absolu pour corriger l'affichage -->
-                    <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                        
-                        <!-- 1. Câbles de base (Gris) -->
-                        <path class="wire" d="M 50 85 L 15 85 L 15 15 L 40 15" /> <!-- EPS CPU -->
-                        <path class="wire" d="M 50 85 L 50 60" /> <!-- PCIe Power GPU -->
-                        <path class="wire" d="M 50 25 L 90 25" /> <!-- CPU to RAM -->
-                        <path class="wire" d="M 50 30 L 50 45" /> <!-- CPU to GPU -->
-                        <path class="wire" d="M 90 65 L 75 65 L 75 30 L 55 30" /> <!-- SSD to CPU -->
-
-                        <!-- 2. Flux d'Énergie (Jaune - De l'alimentation vers les composants) -->
-                        <!-- PSU vers CPU (Câble EPS 8-pin en haut à gauche) -->
-                        <path class="power-flow" d="M 50 85 L 15 85 L 15 15 L 40 15" />
-                        <!-- PSU vers GPU (Les 3 énormes câbles PCIe 8-pin) -->
-                        <path class="power-flow" style="stroke-width: 6;" d="M 50 85 L 50 60" />
-
-                        <!-- 3. Flux de Données (Cyan - Information qui circule) -->
-                        <!-- RAM vers CPU (Les données sont lues) -->
-                        <path class="data-flow" d="M 90 23 L 50 23" />
-                        <!-- CPU vers RAM (Les données sont écrites) -->
-                        <path class="data-flow" style="animation-direction: reverse;" d="M 50 27 L 90 27" />
-                        
-                        <!-- CPU vers GPU (Envoi des instructions IA) -->
-                        <path class="data-flow" d="M 47 30 L 47 45" />
-                        <!-- GPU vers CPU (Retour des réponses générées) -->
-                        <path class="data-flow" style="animation-direction: reverse;" d="M 53 45 L 53 30" />
-                        
-                        <!-- SSD vers CPU (Lecture du poids du modèle IA au démarrage) -->
-                        <path class="data-flow" style="animation-duration: 0.5s;" d="M 90 65 L 75 65 L 75 30 L 55 30" />
-                    </svg>
-
-                    <!-- Carte Mère -->
-                    <button onclick="showDetail('mobo')" class="absolute inset-4 bg-transparent border-4 border-dashed border-gray-600 rounded-xl cursor-pointer hover:border-gray-400 transition-all z-0 flex items-end p-2 pb-8">
-                        <span class="text-gray-500 font-oswald text-sm">CARTE MÈRE (PCB)</span>
-                    </button>
-
-                    <!-- Refroidissement -->
-                    <button onclick="showDetail('cooling')" class="absolute top-[3%] left-1/2 transform -translate-x-1/2 w-32 h-12 bg-blue-900/50 rounded border border-blue-500 flex items-center justify-center cursor-pointer hover:bg-blue-800/80 transition-colors z-20 shadow-sm backdrop-blur-sm">
-                        <div class="flex space-x-2">
-                            <div class="w-6 h-6 rounded-full bg-blue-400 animate-spin" style="animation-duration: 2s;"></div>
-                            <div class="w-6 h-6 rounded-full bg-blue-400 animate-spin" style="animation-duration: 2s;"></div>
+            <!-- Schéma Visuel -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                <div class="bg-gray-900 rounded-2xl shadow-xl border border-gray-700 p-6 relative flex flex-col justify-center h-[550px] overflow-hidden">
+                    <h2 class="text-2xl text-center text-gray-200 mb-4 border-b border-gray-700 pb-2 font-oswald z-20">Le Serveur Dédié</h2>
+                    <div class="relative w-full h-full max-w-sm mx-auto z-10">
+                        <div class="absolute inset-0 bg-gray-800 rounded-xl border-2 border-gray-600 shadow-inner"></div>
+                        <div class="absolute bottom-2 left-2 bg-gray-900/80 p-2 rounded border border-gray-700 text-[10px] font-oswald shadow-sm z-30 text-gray-300">
+                            <div class="flex items-center mb-1"><span class="w-2 h-2 rounded-full bg-cyan-400 mr-2 shadow-[0_0_5px_#06b6d4]"></span> Information (PCIe/NVMe)</div>
+                            <div class="flex items-center"><span class="w-2 h-2 rounded-full bg-yellow-400 mr-2 shadow-[0_0_5px_#eab308]"></span> Énergie Électrique</div>
                         </div>
-                        <span class="text-blue-200 font-oswald text-xs ml-2">VENTIRAD</span>
-                    </button>
 
-                    <!-- CPU -->
-                    <button onclick="showDetail('cpu')" class="absolute top-[20%] left-1/2 transform -translate-x-1/2 w-24 h-24 bg-gray-200 rounded-lg shadow-[0_0_15px_rgba(255,255,255,0.2)] border-2 border-gray-400 flex items-center justify-center cursor-pointer hover:bg-white transition-colors z-10">
-                        <span class="text-gray-900 font-oswald text-xl font-bold">CPU</span>
-                    </button>
+                        <!-- Circuits -->
+                        <svg class="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 100 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+                            <path class="wire" d="M 50 85 L 15 85 L 15 15 L 40 15" /> 
+                            <path class="wire" d="M 50 85 L 50 60" /> 
+                            <path class="wire" d="M 50 25 L 90 25" /> 
+                            <path class="wire" d="M 50 30 L 50 45" /> 
+                            <path class="wire" d="M 90 65 L 75 65 L 75 30 L 55 30" /> 
+                            <path class="power-flow" d="M 50 85 L 15 85 L 15 15 L 40 15" />
+                            <path class="power-flow" style="stroke-width: 6;" d="M 50 85 L 50 60" />
+                            <path class="data-flow" d="M 90 23 L 50 23" />
+                            <path class="data-flow" style="animation-direction: reverse;" d="M 50 27 L 90 27" />
+                            <path class="data-flow" d="M 47 30 L 47 45" />
+                            <path class="data-flow" style="animation-direction: reverse;" d="M 53 45 L 53 30" />
+                            <path class="data-flow" style="animation-duration: 0.5s;" d="M 90 65 L 75 65 L 75 30 L 55 30" />
+                        </svg>
 
-                    <!-- RAM -->
-                    <button onclick="showDetail('ram')" class="absolute top-[18%] right-[5%] w-12 h-28 bg-gray-700 rounded flex flex-col justify-around py-2 border border-gray-500 cursor-pointer hover:bg-gray-600 transition-colors z-10 shadow-md">
-                        <div class="h-1 bg-cyan-400 w-full opacity-80 shadow-[0_0_5px_#06b6d4]"></div>
-                        <div class="h-1 bg-cyan-400 w-full opacity-80 shadow-[0_0_5px_#06b6d4]"></div>
-                        <span class="text-white font-oswald text-[10px] text-center origin-center transform -rotate-90 block mt-2 whitespace-nowrap">DDR5 RAM</span>
-                    </button>
-
-                    <!-- GPU -->
-                    <button onclick="showDetail('gpu')" class="absolute top-[45%] left-[10%] right-[10%] h-32 bg-inst-dark rounded-xl shadow-[0_0_20px_rgba(64,95,89,0.5)] border-2 border-inst-light flex flex-col items-center justify-center cursor-pointer hover:bg-[#4d736b] transition-colors z-10 relative overflow-hidden group">
-                        <span class="text-white font-oswald text-2xl font-bold z-10 tracking-widest">GPU RTX 3090</span>
-                        <span class="text-green-300 font-mono text-xs z-10 mt-1 opacity-90">24GB VRAM ACTIVE</span>
-                    </button>
-
-                    <!-- SSD -->
-                    <button onclick="showDetail('ssd')" class="absolute top-[60%] right-[5%] w-24 h-10 bg-gray-800 rounded border-2 border-cyan-700 flex items-center justify-center cursor-pointer hover:bg-gray-700 transition-colors z-10 mt-8 shadow-[0_0_10px_rgba(6,182,212,0.3)]">
-                        <span class="text-cyan-400 font-oswald text-[10px] tracking-wider">SSD NVMe</span>
-                    </button>
-
-                    <!-- PSU -->
-                    <button onclick="showDetail('psu')" class="absolute bottom-[3%] left-[10%] right-[10%] h-16 bg-black rounded-lg shadow-[0_0_15px_rgba(234,179,8,0.2)] border-t-4 border-yellow-500 flex items-center justify-center cursor-pointer hover:bg-gray-900 transition-colors z-10">
-                        <span class="text-yellow-500 font-oswald text-lg font-bold tracking-widest">ALIMENTATION 1000W</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Moniteur & Interactions -->
-            <button onclick="showDetail('monitor')" class="bg-white rounded-2xl shadow-lg border-2 border-blue-400 p-4 cursor-pointer hover:bg-blue-50 transition-colors flex items-center justify-between group">
-                <div class="flex items-center">
-                    <svg class="w-12 h-12 text-blue-600 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                    <div class="text-left">
-                        <h3 class="text-xl font-oswald text-inst-dark group-hover:text-blue-700">Interface & Périphériques</h3>
-                        <p class="text-sm text-gray-500">Comment interagir avec les flux du serveur ?</p>
+                        <!-- Composants Boutons -->
+                        <button onclick="showDetail('mobo')" class="absolute inset-4 bg-transparent border-4 border-dashed border-gray-600 rounded-xl cursor-pointer hover:border-gray-400 transition-all z-0 flex items-end p-2 pb-8"><span class="text-gray-500 font-oswald text-sm">CARTE MÈRE</span></button>
+                        <button onclick="showDetail('cooling')" class="absolute top-[3%] left-1/2 transform -translate-x-1/2 w-32 h-12 bg-blue-900/50 rounded border border-blue-500 flex items-center justify-center cursor-pointer hover:bg-blue-800/80 transition-colors z-20 shadow-sm"><span class="text-blue-200 font-oswald text-xs ml-2">VENTIRAD</span></button>
+                        <button onclick="showDetail('cpu')" class="absolute top-[20%] left-1/2 transform -translate-x-1/2 w-24 h-24 bg-gray-200 rounded-lg shadow-[0_0_15px_rgba(255,255,255,0.2)] border-2 border-gray-400 flex items-center justify-center cursor-pointer hover:bg-white transition-colors z-10"><span class="text-gray-900 font-oswald text-xl font-bold">CPU</span></button>
+                        <button onclick="showDetail('ram')" class="absolute top-[18%] right-[5%] w-12 h-28 bg-gray-700 rounded flex flex-col justify-around py-2 border border-gray-500 cursor-pointer hover:bg-gray-600 transition-colors z-10 shadow-md"><span class="text-white font-oswald text-[10px] text-center origin-center transform -rotate-90 block mt-2">DDR5 RAM</span></button>
+                        <button onclick="showDetail('gpu')" class="absolute top-[45%] left-[10%] right-[10%] h-32 bg-inst-dark rounded-xl shadow-[0_0_20px_rgba(64,95,89,0.5)] border-2 border-inst-light flex flex-col items-center justify-center cursor-pointer hover:bg-[#4d736b] transition-colors z-10 relative"><span class="text-white font-oswald text-2xl font-bold z-10 tracking-widest">GPU RTX 3090</span></button>
+                        <button onclick="showDetail('ssd')" class="absolute top-[60%] right-[5%] w-24 h-10 bg-gray-800 rounded border-2 border-cyan-700 flex items-center justify-center cursor-pointer hover:bg-gray-700 transition-colors z-10 mt-8"><span class="text-cyan-400 font-oswald text-[10px] tracking-wider">SSD NVMe</span></button>
+                        <button onclick="showDetail('psu')" class="absolute bottom-[3%] left-[10%] right-[10%] h-16 bg-black rounded-lg border-t-4 border-yellow-500 flex items-center justify-center cursor-pointer hover:bg-gray-900 transition-colors z-10"><span class="text-yellow-500 font-oswald text-lg font-bold tracking-widest">ALIM 1000W</span></button>
                     </div>
                 </div>
-                <svg class="w-6 h-6 text-gray-400 group-hover:text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-            </button>
-
-        </section>
-
-        <!-- Colonne Droite : Les Détails d'Ingénierie (Scrollable) -->
-        <section class="lg:col-span-7 bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden flex flex-col h-[650px]">
-            <div class="bg-inst-dark text-white p-6 flex-shrink-0">
-                <h2 class="text-3xl font-oswald">Analyse Scientifique & Flux</h2>
-                <p class="text-sm opacity-80 mt-1">Fabrication, chimie, physique et diagramme d'interaction énergétique.</p>
             </div>
-            
-            <div id="detail-pane" class="flex-grow p-6 overflow-y-auto custom-scroll relative">
-                <div class="flex flex-col items-center justify-center h-full opacity-50 text-center">
-                    <svg class="w-16 h-16 text-inst-dark mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
-                    <h3 class="text-2xl font-oswald">Sélectionnez un composant sur le circuit.</h3>
-                    <p class="text-gray-600 max-w-sm mt-2">Cliquez sur un module à gauche pour révéler ses secrets de fabrication et son interaction avec le flux de données.</p>
+
+            <!-- Panneau de détails dynamique -->
+            <div class="lg:col-span-7 bg-white rounded-2xl shadow-lg border border-gray-200 overflow-hidden flex flex-col h-[550px]">
+                <div class="bg-inst-dark text-white p-6 flex-shrink-0">
+                    <h2 class="text-2xl font-oswald">Analyse Technique du Serveur</h2>
+                </div>
+                <div id="detail-pane" class="flex-grow p-6 overflow-y-auto custom-scroll relative">
+                    <div class="flex flex-col items-center justify-center h-full opacity-50 text-center">
+                        <svg class="w-16 h-16 text-inst-dark mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        <h3 class="text-2xl font-oswald">Sélectionnez un composant sur le circuit.</h3>
+                        <p class="text-gray-600 max-w-sm mt-2">Découvrez la fabrication, la physique et le rôle IA de chaque module matériel.</p>
+                    </div>
                 </div>
             </div>
         </section>
-    </main>
+
+        <!-- PARTIE 3 : STRATÉGIE -->
+        <section class="bg-white rounded-2xl shadow-lg border border-gray-200 p-8">
+            <h2 class="text-3xl font-oswald text-inst-dark mb-6 border-b-2 border-inst-light pb-2 inline-block">3. Stratégie : Local vs Gemini Pro (Cloud)</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-2">
+                <div class="bg-red-50 rounded-xl p-5 border border-red-100">
+                    <h4 class="text-lg font-oswald text-red-700 mb-2">A. Limites & Censure (Cloud)</h4>
+                    <p class="text-sm text-gray-700">Les offres commerciales vous imposent des <em>Rate Limits</em> invisibles (bridage après l'envoi de gros documents). De plus, l'IA est soumise aux "Guardrails" (directives morales) de l'entreprise, refusant d'exécuter certaines tâches jugées sensibles ou complexes.</p>
+                </div>
+                <div class="bg-blue-50 rounded-xl p-5 border border-blue-100">
+                    <h4 class="text-lg font-oswald text-blue-700 mb-2">B. OPEX vs CAPEX (Économie)</h4>
+                    <p class="text-sm text-gray-700">Le Cloud est un coût d'exploitation (OPEX) facturé au mois ou au token, éternellement. Le Serveur Local (ici ~1600€) est un investissement (CAPEX) amortissable. Passé cet achat matériel, <strong>la génération est gratuite et totalement illimitée.</strong></p>
+                </div>
+                <div class="bg-green-50 rounded-xl p-5 border border-green-100">
+                    <h4 class="text-lg font-oswald text-green-700 mb-2">C. Souveraineté Totale (Local)</h4>
+                    <p class="text-sm text-gray-700">En hébergeant des modèles "Open Weights" (Mistral, Qwen), aucune donnée ne quitte le serveur. Idéal pour les secteurs juridique, médical ou pour le code confidentiel d'une entreprise (Conformité RGPD stricte).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PARTIE 4 : SPÉCIALISATION -->
+        <section class="bg-inst-dark text-white rounded-2xl shadow-lg border border-gray-200 p-8 mb-12">
+            <h2 class="text-3xl font-oswald text-white mb-6 border-b-2 border-inst-light pb-2 inline-block">4. L'Ajustement Professionnel (Spécialiser son IA)</h2>
+            <p class="mb-6 opacity-90 text-lg">Une fois la machine prête et le modèle "généraliste" installé, il existe deux manières distinctes de le rendre expert de votre métier :</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white/10 rounded-xl p-6 border border-white/20">
+                    <h3 class="text-2xl font-oswald text-inst-light mb-3">Méthode 1 : Le RAG <br><span class="text-sm text-gray-300 font-sans normal-case">(Retrieval-Augmented Generation)</span></h3>
+                    <p class="text-sm mb-3"><strong>Objectif :</strong> Donner à l'IA la connaissance de vos dossiers sans modifier son "cerveau".</p>
+                    <ul class="list-disc list-inside text-sm space-y-2 opacity-90">
+                        <li>Vous glissez vos PDF, contrats, historiques dans l'interface (Open WebUI).</li>
+                        <li>Le serveur convertit ces documents en coordonnées mathématiques (Vectorisation).</li>
+                        <li>Quand vous posez une question, l'IA cherche d'abord la réponse dans vos documents locaux, puis rédige sa réponse.</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white/10 rounded-xl p-6 border border-white/20">
+                    <h3 class="text-2xl font-oswald text-inst-light mb-3">Méthode 2 : Le Fine-Tuning <br><span class="text-sm text-gray-300 font-sans normal-case">(Apprentissage du comportement)</span></h3>
+                    <p class="text-sm mb-3"><strong>Objectif :</strong> Modifier le style, le ton, ou la logique profonde de l'IA (Mimétisme).</p>
+                    <ul class="list-disc list-inside text-sm space-y-2 opacity-90">
+                        <li>Vous créez un Dataset (ex: un fichier avec 500 exemples de vos anciens travaux parfaits).</li>
+                        <li>Vous lancez un script (QLoRA via Unsloth) : le GPU RTX 3090 modifie très légèrement ses connexions neuronales.</li>
+                        <li>Après quelques heures, vous obtenez un "Adaptateur". L'IA parle, code et pense selon vos standards précis.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </div>
 
     <script>
         const details = {
             gpu: {
                 title: "GPU (Carte Graphique NVIDIA RTX)",
                 role: "Calcul matriciel parallèle (L'intelligence pure).",
-                fabrication: "Le 'Die' (la puce) est fabriqué par TSMC à Taïwan. On utilise des galettes de silicium pur. La technique utilisée est la <strong>photolithographie EUV (Extrême Ultraviolet)</strong> : on projette des motifs à l'échelle du nanomètre sur le silicium dopé chimiquement avec du bore ou du phosphore pour créer des transistors microscopiques.",
-                physics: "Une RTX 3090 contient <strong>28 milliards de transistors</strong>. La physique quantique (effet de champ) permet à ces transistors d'agir comme des interrupteurs. Contrairement au CPU qui calcule de manière séquentielle, le GPU possède des milliers de petits cœurs (CUDA Cores) capables d'exécuter la même équation mathématique simultanément. C'est l'algèbre linéaire massive requise pour les réseaux de neurones.",
-                interaction: "Le GPU est l'aboutissement des deux flux visibles sur le schéma : il absorbe l'énergie (Flux jaune) de l'alimentation pour alimenter ses transistors, et il traite le flux de données (Flux bleu) arrivant du CPU à la vitesse de l'éclair pour générer le code ou l'image demandée.",
-                maths: "<strong>Algèbre Linéaire (Multiplication Matricielle) :</strong> C'est l'opération reine de l'IA (Tensor Cores).<br> $$C_{ij} = \\sum_{k=1}^{n} A_{ik} B_{kj}$$<br><strong>Loi du Transistor (MOSFET) :</strong> Le courant qui traverse les transistors lors d'un calcul.<br>$$I_D = \\frac{\\mu_n C_{ox} W}{2L}(V_{GS} - V_{TH})^2$$",
-                refs: "<em>\"NVIDIA Ampere Architecture In-Depth\"</em> (NVIDIA Whitepaper, 2020).<br><em>\"Deep Learning\"</em> par Ian Goodfellow, Yoshua Bengio, et Aaron Courville (MIT Press, 2016, Chapitres sur l'Algèbre Linéaire)."
+                fabrication: "Le 'Die' (la puce) est fabriqué par TSMC. On projette des motifs à l'échelle du nanomètre sur le silicium (Photolithographie EUV) pour créer des transistors microscopiques.",
+                physics: "Une RTX 3090 contient 28 milliards de transistors agissant comme des interrupteurs. Le GPU possède des milliers de petits cœurs (CUDA Cores) capables d'exécuter la même équation mathématique simultanément (Algèbre Linéaire massive).",
+                interaction: "Absorbe l'énergie (Flux jaune) de l'alimentation, et traite le flux de données (Flux bleu) arrivant du CPU à la vitesse de l'éclair pour générer les tokens.",
+                maths: "<strong>Multiplication Matricielle :</strong> $$C_{ij} = \\sum_{k=1}^{n} A_{ik} B_{kj}$$"
             },
             cpu: {
                 title: "CPU (Processeur AMD Ryzen)",
                 role: "Le chef d'orchestre (Carrefour des flux de données).",
-                fabrication: "Fabriqué via des 'Chiplets'. Au lieu de graver une seule énorme puce de silicium (souvent sujette à des défauts), AMD grave de petits blocs séparés (CPU complexes) et un bloc central d'entrée/sortie, puis les relie (soudure) sur un substrat organique commun. Cela réduit drastiquement les coûts de fabrication.",
-                physics: "Fonctionne grâce à des millions de portes logiques (NAND, NOR) s'ouvrant et se fermant au rythme d'une horloge interne (ex: 5.0 GHz, soit 5 milliards de cycles par seconde). C'est la loi d'Ohm et la physique des semi-conducteurs (CMOS) qui dictent le flux des électrons à travers le processeur sans le faire fondre.",
-                interaction: "Comme vous le voyez sur le circuit d'information (Flux bleu), le CPU est le rond-point central. Il orchestre l'extraction des poids du modèle depuis le SSD, les place dans la RAM en transit, puis décide quand nourrir le GPU avec ces données. C'est le routeur logique du serveur.",
-                maths: "<strong>Puissance Dynamique (CMOS) :</strong> Explique pourquoi le CPU chauffe quand sa fréquence augmente.<br> $$P = \\alpha C V^2 f$$ <br><em>(Où P = Puissance, C = Capacité, V = Voltage, f = Fréquence)</em>.",
-                refs: "<em>\"CMOS VLSI Design: A Circuits and Systems Perspective\"</em> par Neil Weste et David Harris (Addison-Wesley).<br><em>\"AMD Zen 4 Microarchitecture\"</em> (Documentation technique AMD, 2022)."
+                fabrication: "Fabriqué via des 'Chiplets'. De petits blocs séparés (CPU) et un bloc d'entrée/sortie sont soudés sur un substrat commun.",
+                physics: "Fonctionne grâce à des millions de portes logiques (CMOS) s'ouvrant et se fermant au rythme d'une horloge interne (ex: 5.0 GHz).",
+                interaction: "Le routeur logique du serveur. Il orchestre l'extraction des poids du modèle depuis le SSD, les place dans la RAM, puis décide quand nourrir le GPU.",
+                maths: "<strong>Puissance Dynamique (Chauffe) :</strong> $$P = \\alpha C V^2 f$$"
             },
             ram: {
                 title: "RAM (Mémoire DDR5)",
                 role: "Mémoire volatile ultra-rapide (La zone de transit).",
-                fabrication: "Composée de puces mémoire soudées sur un petit circuit imprimé (PCB) en fibre de verre. Chaque puce contient des milliards de cellules mémoire gravées dans le silicium.",
-                physics: "La RAM est basée sur la technologie DRAM (Dynamic Random Access Memory). La chimie et la physique de base reposent sur des <strong>condensateurs microscopiques</strong>. Chaque condensateur stocke un électron (état '1') ou est vide (état '0'). La physique pose un problème : ces condensateurs 'fuient'. Il faut donc que la carte mère envoie des impulsions électriques des milliers de fois par seconde pour 'rafraîchir' (Dynamic) la mémoire, sinon les données s'effacent instantanément.",
-                interaction: "Liée directement au CPU par le bus mémoire de la carte mère (Double flux bleu). Lorsque vous chargez un modèle d'IA de 40 Go, il passe du SSD vers la RAM. Le CPU prend ensuite des morceaux de la RAM pour les envoyer dans la VRAM de la carte graphique.",
-                maths: "<strong>Décharge d'un Condensateur :</strong> Modélise la perte de mémoire nécessitant le \"rafraîchissement\".<br> $$V(t) = V_0 e^{-t/RC}$$<br><strong>Charge électrique stockée :</strong>$$Q = C \\cdot V$$",
-                refs: "<em>\"JEDEC DDR5 SDRAM Standard\"</em> (Spécifications officielles de l'ingénierie mémoire).<br><em>\"Memory Systems: Cache, DRAM, Disk\"</em> par Bruce Jacob (Morgan Kaufmann)."
+                fabrication: "Puces mémoire soudées sur un PCB. Chaque puce contient des milliards de cellules mémoire gravées dans le silicium.",
+                physics: "La RAM utilise des condensateurs microscopiques. Chaque condensateur stocke un électron (1) ou est vide (0). Ces condensateurs fuient, il faut donc les rafraîchir électriquement en permanence.",
+                interaction: "Liée directement au CPU. Le modèle d'IA massif y transite avant d'être injecté par morceaux dans le GPU.",
+                maths: "<strong>Décharge d'un Condensateur :</strong> $$V(t) = V_0 e^{-t/RC}$$"
             },
             ssd: {
                 title: "SSD NVMe (Stockage NAND)",
                 role: "Mémoire persistante (La bibliothèque de modèles IA).",
-                fabrication: "Utilise de la mémoire '3D NAND Flash'. On empile chimiquement des couches de cellules de silicium (jusqu'à 200 couches) comme un gratte-ciel microscopique pour densifier le stockage sans agrandir la puce.",
-                physics: "Utilise le fascinant phénomène quantique de <strong>l'effet tunnel</strong>. Les transistors du SSD possèdent une 'grille flottante' isolée par une couche d'oxyde. Lors de l'écriture, un fort voltage force les électrons à traverser l'isolant (effet tunnel). Une fois piégés dans la grille, les électrons y restent bloqués pendant des années, même sans électricité. Voilà pourquoi le SSD garde vos données PC éteint.",
-                interaction: "La source de l'information (Flux bleu rapide). Au démarrage d'une session IA, le fichier GGUF (les connaissances de l'IA) est extrait du SSD et injecté via les lignes PCIe NVMe vers le CPU, qui le dispatche ensuite. La vitesse de ce flux détermine votre temps d'attente au lancement.",
-                maths: "<strong>Probabilité de l'Effet Tunnel (Fowler-Nordheim) :</strong> Explique comment on écrit les données à travers un mur physique.<br> $$J = \\frac{q^3 E^2}{8\\pi h \\Phi_B} e^{\\frac{-8\\pi \\sqrt{2m^*} \\Phi_B^{3/2}}{3hqE}}$$ <br><em>(Où J est la densité de courant tunnel, E le champ électrique)</em>.",
-                refs: "<em>\"Fowler-Nordheim Tunneling in Flash Memories\"</em> (IEEE Transactions on Electron Devices).<br><em>\"Introduction to Solid State Physics\"</em> par Charles Kittel (John Wiley & Sons)."
+                fabrication: "Mémoire '3D NAND Flash'. On empile chimiquement des couches de cellules de silicium pour densifier le stockage.",
+                physics: "Utilise <strong>l'effet tunnel</strong> quantique. Un fort voltage force les électrons à traverser un mur isolant. Une fois piégés, ils y restent bloqués sans électricité. Vos données sont sauvegardées.",
+                interaction: "La source de l'information (Flux bleu). Au démarrage, le fichier GGUF de l'IA (40 Go) est extrait du SSD à 7000 Mo/s vers le CPU.",
+                maths: "<strong>Probabilité de l'Effet Tunnel :</strong> $$J \\propto E^2 e^{-const/E}$$"
             },
             psu: {
                 title: "Alimentation (PSU 1000W)",
-                role: "Conversion et distribution énergétique (La source des flux jaunes).",
-                fabrication: "Une boîte métallique remplie de transformateurs en cuivre, de gros condensateurs électrolytiques cylindriques (contenant un gel chimique), de bobines (inductances) et de transistors de puissance (MOSFETs) vissés sur de gros radiateurs en aluminium.",
-                physics: "Son rôle repose sur <strong>l'induction électromagnétique</strong>. Elle prend le courant alternatif (AC) 230 Volts de votre prise murale (très instable et sinusoïdal) et le transforme en courant continu (DC) parfaitement lisse (12V, 5V, 3.3V) requis par l'informatique. Les gros condensateurs chimiques agissent comme des tampons pour lisser les micro-coupures et absorber les pics de puissance violents de l'IA (GPU).",
-                interaction: "C'est l'origine des puissants flux électriques jaunes sur le schéma. La PSU propulse les électrons vers la carte mère (câble 24-pins), vers le processeur (câble EPS en haut à gauche), et déverse une énergie colossale directement dans la carte graphique (Câbles PCIe au centre).",
-                maths: "<strong>Loi d'Induction de Faraday (Transformateur) :</strong> Abaissement de la tension du 230V mural au 12V PC.<br> $$\\mathcal{E} = -N \\frac{d\\Phi_B}{dt} \\quad \\Rightarrow \\quad \\frac{V_p}{V_s} = \\frac{N_p}{N_s}$$<br><strong>Rendement énergétique (80 PLUS Gold) :</strong>$$\\eta = \\frac{P_{utile}}{P_{absorbee}}$$ ",
-                refs: "<em>\"Power Electronics Handbook\"</em> par Muhammad H. Rashid (Butterworth-Heinemann).<br><em>\"Fundamentals of Power Electronics\"</em> par Robert W. Erickson."
+                role: "Conversion et distribution énergétique.",
+                fabrication: "Transformateurs, condensateurs électrolytiques, bobines et transistors de puissance sur de gros radiateurs.",
+                physics: "Induction électromagnétique. Transforme le 230V alternatif en courant continu lisse (12V) pour absorber les pics de puissance violents de l'IA.",
+                interaction: "Origine des flux électriques jaunes. Propulse l'énergie vers la carte mère, le CPU, et déverse une puissance colossale dans le GPU.",
+                maths: "<strong>Loi d'Induction de Faraday :</strong> $$\\frac{V_p}{V_s} = \\frac{N_p}{N_s}$$"
             },
             mobo: {
                 title: "Carte Mère (Le PCB)",
-                role: "Système nerveux central et connectivité.",
-                fabrication: "Fabriquée à partir de FR-4 (un matériau composite de résine époxy renforcée par de la fibre de verre). Sur une carte moderne, il n'y a pas une seule couche, mais <strong>6 à 10 couches superposées</strong> contenant des kilomètres de pistes en cuivre gravées chimiquement (perchlorure de fer).",
-                physics: "Le défi physique majeur est <strong>l'intégrité du signal (électromagnétisme)</strong>. À des fréquences de plusieurs GHz (milliards d'oscillations par seconde), les pistes de cuivre se comportent comme des antennes radio et créent des interférences (crosstalk). Les ingénieurs calculent la longueur exacte (au millimètre près) des pistes de cuivre (en forme d'accordéon) pour que les signaux arrivent au CPU exactement à la même nanoseconde.",
-                interaction: "C'est l'autoroute physique invisible sous les flux bleus et jaunes. Elle héberge les VRM (Modules de régulation de tension) qui nettoient une dernière fois l'électricité avant de l'injecter dans le CPU. Elle relie absolument tous les organes du serveur entre eux.",
-                maths: "<strong>Équations des Télégraphistes :</strong> Calcul de l'impédance caractéristique des pistes de cuivre (pour éviter la réflexion du signal).<br> $$Z_0 = \\sqrt{\\frac{R + j\\omega L}{G + j\\omega C}}$$<br><strong>Vitesse de propagation du signal :</strong>$$v = \\frac{c}{\\sqrt{\\epsilon_r}}$$ ",
-                refs: "<em>\"High-Speed Digital Design: A Handbook of Black Magic\"</em> par Howard Johnson (Prentice Hall).<br><em>\"Electromagnetics for High-Speed Analog and Digital Communication Circuits\"</em> par Ali M. Niknejad."
+                role: "Système nerveux central.",
+                fabrication: "FR-4 (fibre de verre et résine). Contient 6 à 10 couches superposées avec des kilomètres de pistes en cuivre.",
+                physics: "Intégrité du signal électromagnétique. Les ingénieurs calculent la longueur exacte des pistes pour que les signaux arrivent au CPU exactement à la même nanoseconde.",
+                interaction: "L'autoroute physique invisible sous les flux bleus et jaunes. Relie tous les composants.",
+                maths: "<strong>Impédance caractéristique :</strong> $$Z_0 = \\sqrt{\\frac{R + j\\omega L}{G + j\\omega C}}$$"
             },
             cooling: {
                 title: "Refroidissement (Ventirad à air)",
                 role: "Dissipation thermique (Éviter l'auto-destruction).",
-                fabrication: "Un bloc massif composé de fines ailettes en aluminium traversées par des 'Caloducs' (Heatpipes) en cuivre. Sur le dessus, des ventilateurs en plastique ABS injecté.",
-                physics: "Un chef-d'œuvre de <strong>thermodynamique (changement de phase)</strong>. Les tubes en cuivre ne sont pas pleins : ils sont creux et contiennent un liquide à basse pression (qui bout à 30°C). La chaleur du processeur (générée par le flux jaune) fait bouillir ce liquide. La vapeur monte vers les ailettes, est refroidie par l'air des ventilateurs, se condense en liquide (redevenant de l'eau/fluide), et redescend par capillarité. Ce cycle absorbe des quantités massives de chaleur.",
-                interaction: "Fixé physiquement sur le processeur central pour évacuer l'énergie perdue (chaleur) due à la résistance électrique des milliards de transistors en action.",
-                maths: "<strong>Loi de Fourier (Conduction thermique) :</strong> Transfert de la chaleur du CPU vers le cuivre.<br> $$q = -k \\nabla T$$<br><strong>Loi de Refroidissement de Newton (Convection d'air) :</strong> <br>$$Q = h \\cdot A \\cdot (T_{surface} - T_{air})$$",
-                refs: "<em>\"Fundamentals of Heat and Mass Transfer\"</em> par Incropera et DeWitt (Wiley).<br><em>\"Heat Pipes: Theory, Design and Applications\"</em> par David Reay et Peter Kew."
-            },
-            monitor: {
-                title: "L'Interface & Le Moniteur",
-                role: "Comment communiquer avec la machine ?",
-                fabrication: "Les écrans utilisent des dalles IPS ou OLED (des millions de pixels générant leur propre lumière via des composés organiques pour l'OLED, ou via des cristaux liquides bloquant un rétroéclairage LED pour l'IPS).",
-                physics: "L'interaction humain-machine se fait de deux manières : <strong>L'accès direct</strong> ou <strong>L'accès distant (Souverain)</strong>.",
-                interaction: "<ul class='space-y-3 mt-2'><li class='bg-blue-50 p-3 rounded-lg border border-blue-100'><strong>1. Pour Jouer (Ex: Biomutant) :</strong> Vous branchez physiquement votre Moniteur à l'arrière du boîtier, <strong>directement sur la carte graphique (RTX 3090)</strong> via un câble DisplayPort ou HDMI. Le GPU envoie 60 à 120 images par seconde directement à l'écran. Clavier et souris sont branchés en USB sur la carte mère. C'est l'usage PC traditionnel.</li><li class='bg-green-50 p-3 rounded-lg border border-green-100'><strong>2. Pour travailler l'IA (Le 'Headless') :</strong> Votre serveur n'a même pas besoin d'écran ! Vous le branchez à votre routeur internet. Vous ouvrez votre <strong>HP ProBook</strong> dans le salon. Via le réseau (Tailscale), votre laptop 'prend le contrôle' du serveur. Quand vous tapez une question dans votre navigateur sur le laptop, le flux d'information voyage par ondes Wi-Fi, entre dans le serveur, le GPU calcule, et la réponse refait le chemin inverse. C'est le principe du Cloud Souverain.</li></ul>",
-                maths: "<strong>Théorème de Shannon-Hartley :</strong> Définit la capacité maximale théorique du réseau Wi-Fi/Ethernet utilisé pour interagir avec le serveur à distance.<br> $$C = B \\log_2 \\left(1 + \\frac{S}{N}\\right)$$",
-                refs: "<em>\"A Mathematical Theory of Communication\"</em> par Claude E. Shannon (Bell System Technical Journal, 1948).<br><em>\"Computer Networking: A Top-Down Approach\"</em> par Kurose et Ross."
+                fabrication: "Fines ailettes en aluminium traversées par des tubes en cuivre (Caloducs).",
+                physics: "Thermodynamique (changement de phase). Le liquide dans les tubes bout grâce à la chaleur du CPU, monte en vapeur, se condense face aux ventilateurs et redescend en liquide.",
+                interaction: "Évacue l'énergie thermique générée par le flux électrique dans le CPU/GPU.",
+                maths: "<strong>Conduction thermique de Fourier :</strong> $$q = -k \\nabla T$$"
             }
         };
 
@@ -282,60 +241,27 @@
             const data = details[componentId];
             const pane = document.getElementById('detail-pane');
             
-            // Fade out
             pane.style.opacity = 0;
             
             setTimeout(() => {
                 pane.innerHTML = `
-                    <div class="mb-6">
-                        <h3 class="text-3xl text-inst-dark font-oswald font-bold leading-tight border-b-2 border-inst-light pb-2 inline-block">${data.title}</h3>
-                        <p class="text-lg text-gray-500 font-bold mt-2 uppercase tracking-wide text-sm">${data.role}</p>
+                    <div class="mb-4">
+                        <h3 class="text-2xl text-inst-dark font-oswald font-bold border-b-2 border-inst-light pb-2 inline-block">${data.title}</h3>
+                        <p class="text-sm text-gray-500 font-bold mt-2 uppercase tracking-wide">${data.role}</p>
                     </div>
-
-                    <div class="space-y-6">
-                        <!-- Fabrication -->
-                        <div class="bg-gray-50 border border-gray-200 rounded-xl p-5 shadow-sm">
-                            <h4 class="flex items-center text-xl font-oswald text-gray-800 mb-3">
-                                <svg class="w-5 h-5 text-gray-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
-                                Matériaux & Fabrication
-                            </h4>
-                            <p class="text-gray-700 leading-relaxed">${data.fabrication}</p>
+                    <div class="space-y-4 text-sm">
+                        <div class="bg-gray-50 rounded-lg p-4 shadow-sm">
+                            <h4 class="font-oswald text-gray-800 mb-1">Fabrication</h4>
+                            <p class="text-gray-700">${data.fabrication}</p>
                         </div>
-                        
-                        <!-- Physics & Chemistry -->
-                        <div class="border border-inst-dark rounded-xl p-5 shadow-sm" style="background-color: rgba(64, 95, 89, 0.05); border-color: rgba(64, 95, 89, 0.2);">
-                            <h4 class="flex items-center text-xl font-oswald text-inst-dark mb-3">
-                                <svg class="w-5 h-5 text-inst-dark mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
-                                Physique Quantique & Chimie
-                            </h4>
-                            <p class="text-gray-800 leading-relaxed">${data.physics}</p>
+                        <div class="bg-inst-dark/5 rounded-lg p-4 border border-inst-dark/20 shadow-sm">
+                            <h4 class="font-oswald text-inst-dark mb-1">Physique & Chimie</h4>
+                            <p class="text-gray-800">${data.physics}</p>
                         </div>
-
-                        <!-- Interaction -->
-                        <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-                            <h4 class="flex items-center text-xl font-oswald text-inst-light mb-3">
-                                <svg class="w-5 h-5 text-inst-light mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
-                                Circuiterie & Flux
-                            </h4>
-                            <div class="text-gray-700 leading-relaxed">${data.interaction}</div>
-                        </div>
-
-                        <!-- Mathématiques et Références -->
-                        <div class="bg-gray-800 border border-gray-700 rounded-xl p-5 shadow-md text-white mt-4">
-                            <h4 class="flex items-center text-xl font-oswald text-yellow-400 mb-3">
-                                <svg class="w-5 h-5 text-yellow-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                                Formules & Lois Fondamentales
-                            </h4>
-                            <div class="text-gray-300 leading-relaxed font-serif text-sm bg-gray-900 p-4 rounded-lg overflow-x-auto mb-4 border border-gray-600">
+                        <div class="bg-gray-800 rounded-lg p-4 text-white shadow-sm">
+                            <h4 class="font-oswald text-yellow-400 mb-1">Mathématiques (Lois Fondamentales)</h4>
+                            <div class="text-gray-300 font-serif overflow-x-auto text-lg flex items-center justify-center p-2">
                                 ${data.maths}
-                            </div>
-                            
-                            <h4 class="flex items-center text-lg font-oswald text-gray-300 mb-2 border-t border-gray-600 pt-3">
-                                <svg class="w-4 h-4 text-gray-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-                                Références Scientifiques
-                            </h4>
-                            <div class="text-xs text-gray-400 leading-relaxed">
-                                ${data.refs}
                             </div>
                         </div>
                     </div>
@@ -344,7 +270,6 @@
                 pane.style.transition = "opacity 0.3s ease-in-out";
                 pane.scrollTop = 0;
 
-                // Demander à MathJax de formater les nouvelles équations injectées
                 if (window.MathJax) {
                     MathJax.typesetPromise();
                 }
